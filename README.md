@@ -1,8 +1,7 @@
 # acikpiyasa
 
-[![PyPI](https://img.shields.io/pypi/v/acikpiyasa)](https://pypi.org/project/acikpiyasa/)
-[![Python](https://img.shields.io/pypi/pyversions/acikpiyasa)](https://pypi.org/project/acikpiyasa/)
-[![Test](https://github.com/efebulbul/acikpiyasa/actions/workflows/test.yml/badge.svg)](https://github.com/efebulbul/acikpiyasa/actions/workflows/test.yml)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
+[![Test](https://github.com/efebulbul/acikpiyasa/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/efebulbul/acikpiyasa/actions/workflows/test.yml)
 [![Lisans](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE)
 
 TEFAS fonları, KAP bildirimleri ve TCMB döviz kurları için sade bir Python istemcisi.
@@ -26,10 +25,10 @@ KAP().dividends("TUPRS")           # son bir yılın kâr payı bildirimleri
 ## Kurulum
 
 ```bash
-pip install acikpiyasa
+pip install git+https://github.com/efebulbul/acikpiyasa.git
 ```
 
-Python 3.9 ve üstü. DataFrame isterseniz: `pip install "acikpiyasa[pandas]"`.
+Python 3.9 ve üstü. DataFrame isterseniz pandas'ı da kurun: `pip install pandas`.
 
 ## Kapsam
 

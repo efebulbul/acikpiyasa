@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acikpiyasa"
+dynamic = ["version"]
+description = "TEFAS fonları, KAP bildirimleri ve TCMB kurları için bağımlılıksız Python istemcisi. Resmî değildir."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["tefas", "kap", "tcmb", "fon", "kur", "bist", "turkiye", "finans"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Turkish",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.3"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+acikpiyasa = "acikpiyasa.__main__:main"
+
+[project.urls]
+Kaynak = "https://github.com/efebulbul/acikpiyasa"
+Sorunlar = "https://github.com/efebulbul/acikpiyasa/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "acikpiyasa._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+acikpiyasa = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: gerçek kaynaklara istek atar; yalnızca `pytest -m live` ile çalışır"]
+addopts = "-m 'not live'"

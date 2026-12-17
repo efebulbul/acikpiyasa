@@ -1,0 +1,23 @@
+name: live
+
+# Kaynak siteler (TEFAS, KAP, TCMB) değişirse erken haberdar olmak için
+# canlı testleri günde bir kez çalıştırır. Her kaynağa tek istek gider.
+# Başarısız olursa GitHub, zamanlamayı son düzenleyen kişiye e-posta atar.
+
+on:
+  schedule:
+    - cron: "0 9 * * *"   # her gün 09:00 UTC (12:00 TSİ)
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      # Geçici ağ hatalarında boşuna alarm vermemek için 5 dakika sonra bir kez daha dener
+      - run: pytest -m live || (sleep 300 && pytest -m live)

@@ -1,0 +1,48 @@
+name: publish
+
+# GitHub'da bir sürüm (release) yayımlandığında paketi PyPI'a yükler.
+# Token kullanılmaz: PyPI "trusted publishing" ile bu iş akışını tanır.
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Etiket ile paket sürümü aynı mı
+        run: |
+          version=$(python -c "import re; print(re.search(r'\"(.+)\"', open('src/acikpiyasa/_version.py').read()).group(1))")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "::error::Etiket ($GITHUB_REF_NAME) ile _version.py ($version) uyuşmuyor"
+            exit 1
+          fi
+      - run: pip install -e ".[dev]" && pytest
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/acikpiyasa
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
